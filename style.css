@@ -1,0 +1,150 @@
+/* Pages de Yuzu. Aucune police, image ou ressource ne vient d'un autre site. */
+
+:root {
+  color-scheme: light dark;
+  --page: #faf9f5;
+  --text: #1d1b16;
+  --soft: #5f5a4e;
+  --line: #e3dfd3;
+  --yuzu: #ffd02a;
+  --on-yuzu: #291c00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #141413;
+    --text: #f3f1ea;
+    --soft: #b3aea1;
+    --line: #35332e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1.0625rem/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: break-word;
+}
+
+header, main, footer {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand img { width: 3rem; height: 3rem; }
+
+.languages { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .9375rem; }
+
+.languages a, .toc a, footer a { display: inline-block; padding: .375rem 0; }
+
+.languages [aria-current] { font-weight: 700; text-decoration: none; }
+
+h1 {
+  margin: 2.5rem 0 1rem;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 3rem 0 .75rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+h3 { margin: 1.75rem 0 .375rem; font-size: 1.0625rem; line-height: 1.4; }
+
+p, ul, ol { margin: 0 0 1rem; }
+
+ul, ol { padding-left: 1.375rem; }
+
+li { margin-bottom: .5rem; }
+
+a { color: inherit; text-decoration-color: var(--yuzu); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+a:hover { text-decoration-thickness: 3px; }
+
+:focus-visible { outline: 3px solid var(--yuzu); outline-offset: 3px; border-radius: 4px; }
+
+.lead { font-size: 1.25rem; line-height: 1.5; }
+
+/* L'essentiel, sur le jaune du bouton principal de l'app. */
+.summary {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.625rem;
+  background: var(--yuzu);
+  color: var(--on-yuzu);
+}
+
+.summary h2 { margin-top: 0; font-size: 1.25rem; }
+
+.summary ul { margin-bottom: 0; }
+
+.toc { margin: 2rem 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+
+.toc li { margin: 0; border-bottom: 1px solid var(--line); }
+
+.toc a { display: block; padding: .625rem 0; text-decoration: none; }
+
+.toc a:hover { text-decoration: underline; text-decoration-color: var(--yuzu); }
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: .9375rem;
+}
+
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+
+footer p { margin: .5rem 0 0; }
+
+/* Page d'accueil : le choix de la langue. */
+.home { text-align: center; }
+
+.home h1 { margin-top: 1rem; }
+
+.home > img { width: 11rem; height: 11rem; margin-top: 3rem; }
+
+.home section { padding: 1rem 0; border-top: 1px solid var(--line); }
+
+.home section h2 { margin: 0 0 .25rem; font-size: 1.125rem; }
+
+.home section p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
+
+.home section a { padding: .375rem 0; }
+
+@media print {
+  :root { --page: #fff; --text: #000; --soft: #333; }
+  .languages, .toc { display: none; }
+}
